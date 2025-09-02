@@ -1,8 +1,18 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import house1 from './assets/house1.jpg'
+import house2 from './assets/house2.jpg'
+import handshake from './assets/handshake.jpg'
+import house4 from './assets/house4.jpg'
+import house3 from './assets/house3.jpg'
+import apartment from './assets/apartment.jpg'
 
 function App() {
   const [activeSection, setActiveSection] = useState('home')
+
+  // const navbar = ({ activeSection, scrollToSection }) => 
+  const [isOpen, setIsOpen] = useState(false);
+  
 
   // Smooth scrolling navigation
   const scrollToSection = (sectionId) => {
@@ -35,23 +45,103 @@ function App() {
   return (
     <div className="App">
       {/* Navigation Header */}
-      <header className="header">
-        <nav className="navbar">
-          <div className="nav-container">
-            <div className="logo">
-              <h2>HOME D HOME PROPERTY LTD</h2>
-            </div>
-            <ul className="nav-menu">
-              <li><a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className={activeSection === 'home' ? 'nav-link active' : 'nav-link'}>Home</a></li>
-              <li><a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }} className={activeSection === 'about' ? 'nav-link active' : 'nav-link'}>About Us</a></li>
-              <li><a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }} className={activeSection === 'services' ? 'nav-link active' : 'nav-link'}>Services</a></li>
-              <li><a href="#values" onClick={(e) => { e.preventDefault(); scrollToSection('values'); }} className={activeSection === 'values' ? 'nav-link active' : 'nav-link'}>Our Values</a></li>
-              <li><a href="#properties" onClick={(e) => { e.preventDefault(); scrollToSection('properties'); }} className={activeSection === 'properties' ? 'nav-link active' : 'nav-link'}>Properties</a></li>
-              <li><a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }} className={activeSection === 'contact' ? 'nav-link active' : 'nav-link'}>Contact Us</a></li>
-            </ul>
-          </div>
-        </nav>
-      </header>
+
+<header className="header">
+  <nav className="navbar">
+    <div className="nav-container">
+      <div className="logo">
+        <h2>HOME D HOME PROPERTY LTD</h2>
+      </div>
+      <button
+        className="menu-toggle"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        {isOpen ? "✖" : "☰"}
+      </button>
+      <ul className={`nav-menu ${isOpen ? "active" : ""}`}>
+        <li>
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection("home")
+              setIsOpen(false) // close after click
+            }}
+            className={activeSection === "home" ? "nav-link active" : "nav-link"}
+          >
+            Home
+          </a>
+        </li>
+        <li>
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection("about")
+              setIsOpen(false)
+            }}
+            className={activeSection === "about" ? "nav-link active" : "nav-link"}
+          >
+            About Us
+          </a>
+        </li>
+        <li>
+          <a
+            href="#services"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection("services")
+              setIsOpen(false)
+            }}
+            className={activeSection === "services" ? "nav-link active" : "nav-link"}
+          >
+            Services
+          </a>
+        </li>
+        <li>
+          <a
+            href="#values"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection("values")
+              setIsOpen(false)
+            }}
+            className={activeSection === "values" ? "nav-link active" : "nav-link"}
+          >
+            Our Values
+          </a>
+        </li>
+        <li>
+          <a
+            href="#properties"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection("properties")
+              setIsOpen(false)
+            }}
+            className={activeSection === "properties" ? "nav-link active" : "nav-link"}
+          >
+            Properties
+          </a>
+        </li>
+        <li>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection("contact")
+              setIsOpen(false)
+            }}
+            className={activeSection === "contact" ? "nav-link active" : "nav-link"}
+          >
+            Contact Us
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
 
       {/* Hero Banner */}
       <section id="home" className="hero">
@@ -64,7 +154,11 @@ function App() {
           </div>
         </div>
         <div className="hero-image">
-          <div className="hero-placeholder">Beautiful African Home</div>
+          <img
+              src={house1}
+              alt='a beautiful house'
+              className='hero-placeholder'
+              />
         </div>
       </section>
 
@@ -78,7 +172,11 @@ function App() {
               <button className="btn-primary" onClick={() => scrollToSection('values')}>Learn More About Us</button>
             </div>
             <div className="about-image">
-              <div className="image-placeholder">Happy Family Home</div>
+              <img
+              src={house2}
+              // alt='Happy Family Home'
+              className='image-placeholder'
+              />
             </div>
           </div>
         </div>
@@ -194,7 +292,11 @@ function App() {
               </ul>
             </div>
             <div className="why-image">
-              <div className="image-placeholder">Client Handshake</div>
+              {/* <div className="">Client Handshake</div> */}
+              <img 
+              src={handshake} 
+              alt="shaking hands"
+              className='image-placeholder' />
             </div>
           </div>
         </div>
@@ -207,7 +309,11 @@ function App() {
           <div className="properties-grid">
             <div className="property-card">
               <div className="property-image">
-                <div className="image-placeholder">Modern Villa</div>
+                <img 
+                src={house4} 
+                alt="" 
+                className='image-placeholder'
+                />
               </div>
               <div className="property-info">
                 <h3>Luxury Villa in Lagos</h3>
@@ -220,7 +326,11 @@ function App() {
             </div>
             <div className="property-card">
               <div className="property-image">
-                <div className="image-placeholder">Family Home</div>
+                 <img 
+                src={house3} 
+                alt="" 
+                className='image-placeholder'
+                />
               </div>
               <div className="property-info">
                 <h3>Family Home in Abuja</h3>
@@ -233,7 +343,11 @@ function App() {
             </div>
             <div className="property-card">
               <div className="property-image">
-                <div className="image-placeholder">Apartment Complex</div>
+                 <img 
+                src={apartment} 
+                alt="" 
+                className='image-placeholder'
+                />
               </div>
               <div className="property-info">
                 <h3>Modern Apartments</h3>
@@ -301,7 +415,7 @@ function App() {
             <div className="footer-section">
               <h3>Contact Information</h3>
               <div className="contact-info">
-                <p><i className="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+                <p><i className="fas fa-map-marker-alt"></i> Friendship Junction Opposite Grace Plaza SCC Road Bwari,<br/>BWARI AREA COUNCIL </p>
                 <p><i className="fas fa-phone"></i> +234 (0) 123 456 7890</p>
                 <p><i className="fas fa-envelope"></i> info@homedhomeproperty.com</p>
               </div>
